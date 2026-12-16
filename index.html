@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Hall Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Wedding Hall Booking System</h1>
+    <p>Book Your Special Day With Us</p>
+</header>
+
+<div class="container">
+    <h2>Hall Reservation Form</h2>
+
+    <form id="bookingForm" action="insert.php" method="POST">
+
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" required minlength="3">
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" required pattern="[0-9+\-\s]{7,20}">
+
+        <label>Select Hall</label>
+        <select name="hall_name" required>
+            <option value="">Choose Hall</option>
+            <option value="Royal Hall">Royal Hall</option>
+            <option value="Grand Palace">Grand Palace</option>
+            <option value="Diamond Hall">Diamond Hall</option>
+        </select>
+
+        <label>Event Date</label>
+        <input type="date" name="event_date" id="event_date" required>
+
+        <label>Start Time</label>
+        <input type="time" name="start_time" required>
+
+        <label>End Time</label>
+        <input type="time" name="end_time" required>
+
+        <label>Number of Guests</label>
+        <input type="number" name="guests" min="1" required>
+
+        <label>Event Type</label>
+        <select name="event_type" required>
+            <option value="">Select Event</option>
+            <option>Wedding</option>
+            <option>Reception</option>
+            <option>Engagement</option>
+            <option>Birthday</option>
+        </select>
+
+        <button type="submit">Book Now</button>
+    </form>
+
+    <h2>Reservation Details</h2>
+
+    <iframe src="insert.php?view=1" title="Reservation Details"></iframe>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
